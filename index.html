@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DALA ORATORY — Kazakh Biys' Wisdom &amp; AI English Debate (AREL)</title>
+  <meta name="description" content="The Effectiveness of AI-Trainer Technologies in Teaching Kazakh Biys' Oratory Art Through Modern English Debate (AREL Model)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-ornament" viewBox="0 0 120 120" width="88" height="88">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="10 6" />
+        <path d="M60 18 C72 30, 88 30, 88 45 C88 56, 74 58, 70 50 C76 48, 78 40, 72 36 C65 32, 60 44, 60 44 C60 44, 55 32, 48 36 C42 40, 44 48, 50 50 C46 58, 32 56, 32 45 C32 30, 48 30, 60 18 Z" fill="url(#goldGrad)" />
+        <path d="M60 102 C72 90, 88 90, 88 75 C88 64, 74 62, 70 70 C76 72, 78 80, 72 84 C65 88, 60 76, 60 76 C60 76, 55 88, 48 84 C42 80, 44 72, 50 70 C46 62, 32 64, 32 75 C32 90, 48 90, 60 102 Z" fill="url(#turqGrad)" />
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDE68A" />
+            <stop offset="100%" stop-color="#D4AF37" />
+          </linearGradient>
+          <linearGradient id="turqGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#5EEAD4" />
+            <stop offset="100%" stop-color="#0D9488" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <p class="preloader-title">DALA ORATORY</p>
+      <div class="preloader-bar"><span class="preloader-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Floating Particles Canvas -->
+  <canvas id="particlesCanvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast / Achievement Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Dala Oratory Home">
+        <svg class="brand-icon" viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+          <rect x="3" y="3" width="42" height="42" rx="10" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M24 10 C30 17, 36 17, 36 24 C36 29, 30 30, 28 26 C31 25, 31 21, 28 19 C25 17, 24 23, 24 23 C24 23, 23 17, 20 19 C17 21, 17 25, 20 26 C18 30, 12 29, 12 24 C12 17, 18 17, 24 10 Z" fill="currentColor" />
+          <circle cx="24" cy="34" r="2.5" fill="#14B8A6" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">DALA ORATORY</span>
+          <span class="brand-sub">AI × Biys × AREL</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#biys" class="nav-link">Three Biys</a>
+        <a href="#orators-gallery" class="nav-link">Great Orators</a>
+        <a href="#arel-academy" class="nav-link">AREL Academy</a>
+        <a href="#debate-arena" class="nav-link nav-highlight">AI Debate</a>
+        <a href="#quizzes" class="nav-link">Quizzes</a>
+        <a href="#toolkit" class="nav-link">Tools</a>
+        <a href="#dashboard" class="nav-link">Dashboard</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="xp-pill" title="Your Level &amp; XP">
+          <span class="xp-level-badge" id="headerLevel">Beginner</span>
+          <span class="xp-count"><span id="headerXP">0</span> XP</span>
+        </div>
+        <button class="icon-btn" id="searchModalBtn" title="Search platform" aria-label="Search platform">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" id="soundToggleBtn" title="Toggle sound effects" aria-label="Toggle sound effects">
+          <svg id="soundIconOn" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="soundIconOff" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="home" class="hero-section">
+      <div class="kazakh-pattern-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span>Research Platform &bull; Kazakh Heritage &times; AI Debate</span>
+          </div>
+          <h1 class="hero-title">THE ART OF WISDOM.<br /><span class="gradient-text">THE POWER OF ARGUMENT.</span></h1>
+          <p class="hero-subtitle">Discover the wisdom of Kazakh biys and master modern English debate with AI-powered training.</p>
+
+          <div class="hero-cta">
+            <a href="#arel-academy" class="btn btn-primary btn-glow">
+              <span>Start Learning</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#biys" class="btn btn-outline">
+              <span>Explore the Biys</span>
+            </a>
+            <a href="#debate-arena" class="btn btn-turq">
+              <span>Debate with the Biys</span>
+            </a>
+          </div>
+
+          <div class="daily-wisdom-bar glass-card">
+            <div class="wisdom-tag">Daily Educational Insight</div>
+            <p id="dailyWisdomText">Clarity of thought precedes eloquence of speech: state your claim, prove it with reason, ground it in evidence, and unite it with justice.</p>
+          </div>
+        </div>
+
+        <!-- Animated AI Assistant Character -->
+        <div class="hero-visual reveal">
+          <div class="ai-character-stage">
+            <div class="orbit-ring orbit-1"></div>
+            <div class="orbit-ring orbit-2"></div>
+            <div class="ai-avatar-card glass-card">
+              <div class="ai-orb">
+                <svg viewBox="0 0 140 140" width="140" height="140" class="ai-orb-svg">
+                  <defs>
+                    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.9" />
+                      <stop offset="60%" stop-color="#0F766E" stop-opacity="0.6" />
+                      <stop offset="100%" stop-color="#071426" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="70" cy="70" r="64" fill="url(#orbGlow)" />
+                  <circle cx="70" cy="70" r="46" fill="#0B1D3A" stroke="#D4AF37" stroke-width="2.5" />
+                  <!-- Stylized Qoshqar Muyiz Crown + AI Eyes -->
+                  <path d="M70 30 C78 39, 88 39, 88 49 C88 55, 80 56, 77 51 C81 50, 82 45, 78 43 C73 40, 70 48, 70 48 C70 48, 67 40, 62 43 C58 45, 59 50, 63 51 C60 56, 52 55, 52 49 C52 39, 62 39, 70 30 Z" fill="#D4AF37" />
+                  <circle cx="56" cy="72" r="5" fill="#2DD4BF" class="ai-eye" />
+                  <circle cx="84" cy="72" r="5" fill="#2DD4BF" class="ai-eye" />
+                  <path d="M58 86 Q70 94 82 86" fill="none" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="ai-speech-bubble">
+                <span class="ai-status-dot"></span>
+                <p id="heroAiGreeting">Greetings, Debater! Ready to fuse <strong>steppe wisdom</strong> with the <strong>AREL model</strong>?</p>
+              </div>
+              <div class="ai-quick-chips">
+                <button class="chip-btn" data-jump="#debate-arena">Launch AI Debate</button>
+                <button class="chip-btn" data-jump="#arel-academy">Practice AREL</button>
+                <button class="chip-btn" data-jump="#quizzes">Take Quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Section -->
+      <div class="container stats-strip reveal">
+        <div class="stat-card glass-card">
+          <div class="stat-number" data-target="10">0</div>
+          <div class="stat-label">Great Kazakh Orators</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-number" data-target="4">0</div>
+          <div class="stat-label">AREL Core Pillars</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-number" data-target="18">0</div>
+          <div class="stat-label">Interactive Modules &amp; Tools</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-number" data-target="100">0</div>
+          <div class="stat-label">Point AI Rubric</div>
+        </div>
+      </div>
+
+      <!-- Short AREL & Featured Modules Overview -->
+      <div class="container home-overview reveal">
+        <div class="section-heading">
+          <span class="section-eyebrow">Methodology &amp; Platform</span>
+          <h2>The AREL Debate Framework</h2>
+          <p>Structured English argumentation inspired by timeless Kazakh rhetorical clarity.</p>
+        </div>
+        <div class="arel-mini-grid">
+          <div class="arel-mini-card glass-card">
+            <span class="arel-letter">A</span>
+            <h3>Assertion</h3>
+            <p>State a clear, confident central claim that defines your stance.</p>
+          </div>
+          <div class="arel-mini-card glass-card">
+            <span class="arel-letter">R</span>
+            <h3>Reasoning</h3>
+            <p>Explain the logical "why" and causal chain behind your claim.</p>
+          </div>
+          <div class="arel-mini-card glass-card">
+            <span class="arel-letter">E</span>
+            <h3>Evidence</h3>
+            <p>Anchor your reasoning in facts, examples, data, or historical context.</p>
+          </div>
+          <div class="arel-mini-card glass-card">
+            <span class="arel-letter">L</span>
+            <h3>Link Back</h3>
+            <p>Tie your evidence back to the motion and prove why your point wins.</p>
+          </div>
+        </div>
+
+        <div class="featured-modules-grid">
+          <a href="#biys" class="feature-tile glass-card">
+            <span class="tile-tag">Heritage</span>
+            <h3>Three Great Biys &amp; Timeline</h3>
+            <p>Explore Tole Bi, Kazybek Bi, and Aiteke Bi through interactive biographies and modern debate lessons.</p>
+          </a>
+          <a href="#orators-gallery" class="feature-tile glass-card">
+            <span class="tile-tag">10 Orators</span>
+            <h3>Meet the Great Orators</h3>
+            <p>Choose from 10 legendary Kazakh biys and sheshens, each with a unique AI debating personality.</p>
+          </a>
+          <a href="#debate-arena" class="feature-tile glass-card">
+            <span class="tile-tag">AI Simulator</span>
+            <h3>Debate with the Biys</h3>
+            <p>Engage in multi-round English debates with live counterarguments and a 100-point rubric.</p>
+          </a>
+          <a href="#dashboard" class="feature-tile glass-card">
+            <span class="tile-tag">Gamified</span>
+            <h3>XP, Badges &amp; Certificate</h3>
+            <p>Level up from Beginner to Grand Biys, track streaks, and earn your Completion Certificate.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kazakh Ornament Divider -->
+    <div class="ornament-divider" aria-hidden="true">
+      <svg viewBox="0 0 600 32" width="600" height="32">
+        <line x1="0" y1="16" x2="250" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+        <path d="M300 4 C308 12, 320 12, 320 20 C320 26, 310 27, 307 22 C311 21, 312 16, 308 14 C303 11, 300 18, 300 18 C300 18, 297 11, 292 14 C288 16, 289 21, 293 22 C290 27, 280 26, 280 20 C280 12, 292 12, 300 4 Z" fill="currentColor" />
+        <line x1="350" y1="16" x2="600" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+      </svg>
+    </div>
+
+    <!-- ==================== 2. THE THREE GREAT KAZAKH BIYS ==================== -->
+    <section id="biys" class="section-block">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">Pillars of Steppe Law &amp; Eloquence</span>
+          <h2>The Three Great Kazakh Biys</h2>
+          <p>Architects of unity, diplomacy, and customary law (<em>Zheti Zhargy</em>) whose rhetorical principles inspire modern debate.</p>
+        </div>
+
+        <div class="three-biys-grid reveal" id="threeBiysGrid">
+          <!-- Populated dynamically by script.js from data.js -->
+        </div>
+
+        <!-- Historical Timeline -->
+        <div class="timeline-wrapper glass-card reveal">
+          <div class="timeline-header">
+            <h3>Historical Timeline of the Three Biys</h3>
+            <span class="badge-note">17th – 18th Century Kazakh Khanate</span>
+          </div>
+          <div class="timeline-track" id="biysTimeline">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true">
+      <svg viewBox="0 0 600 32" width="600" height="32">
+        <line x1="0" y1="16" x2="250" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+        <path d="M300 4 C308 12, 320 12, 320 20 C320 26, 310 27, 307 22 C311 21, 312 16, 308 14 C303 11, 300 18, 300 18 C300 18, 297 11, 292 14 C288 16, 289 21, 293 22 C290 27, 280 26, 280 20 C280 12, 292 12, 300 4 Z" fill="currentColor" />
+        <line x1="350" y1="16" x2="600" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+      </svg>
+    </div>
+
+    <!-- ==================== 3. MEET THE GREAT ORATORS (10 FIGURES) ==================== -->
+    <section id="orators-gallery" class="section-block">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">Expanded Historical Library</span>
+          <h2>Meet the Great Orators</h2>
+          <p>Explore 10 renowned Kazakh biys and <em>sheshens</em> (master orators). Click <strong>START DEBATE</strong> on any figure to enter the AI Debate Room with their distinct style.</p>
+          <p class="accuracy-disclaimer">Historical Note: All AI debate sessions are clearly labeled educational simulations inspired by each figure's historical legacy; no fabricated historical quotations are attributed to real biys.</p>
+        </div>
+
+        <div class="orators-filter-bar reveal">
+          <button class="filter-pill active" data-orator-filter="all">All 10 Orators</button>
+          <button class="filter-pill" data-orator-filter="biy">Great Biys</button>
+          <button class="filter-pill" data-orator-filter="sheshen">Sheshens &amp; Leaders</button>
+        </div>
+
+        <div class="orators-grid reveal" id="oratorsGalleryGrid">
+          <!-- Populated dynamically with all 10 figures -->
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true">
+      <svg viewBox="0 0 600 32" width="600" height="32">
+        <line x1="0" y1="16" x2="250" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+        <path d="M300 4 C308 12, 320 12, 320 20 C320 26, 310 27, 307 22 C311 21, 312 16, 308 14 C303 11, 300 18, 300 18 C300 18, 297 11, 292 14 C288 16, 289 21, 293 22 C290 27, 280 26, 280 20 C280 12, 292 12, 300 4 Z" fill="currentColor" />
+        <line x1="350" y1="16" x2="600" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+      </svg>
+    </div>
+
+    <!-- ==================== 4. AREL DEBATE ACADEMY ==================== -->
+    <section id="arel-academy" class="section-block">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">Structured English Argumentation</span>
+          <h2>AREL Debate Academy</h2>
+          <p>Master Assertion, Reasoning, Evidence, and Link Back — and see how Kazakh biys' rhetorical wisdom strengthens every step.</p>
+        </div>
+
+        <div class="academy-tabs reveal">
+          <button class="tab-btn active" data-academy-tab="pillars">4 AREL Pillars</button>
+          <button class="tab-btn" data-academy-tab="builder">4-Step AREL Builder</button>
+          <button class="tab-btn" data-academy-tab="bridge">Biys &times; AREL Bridge</button>
+        </div>
+
+        <!-- Tab 1: 4 AREL Pillars -->
+        <div class="academy-panel active" id="academy-pillars">
+          <div class="pillar-selector" id="arelPillarSelector">
+            <button class="pillar-btn active" data-pillar="A"><span>A</span> Assertion</button>
+            <button class="pillar-btn" data-pillar="R"><span>R</span> Reasoning</button>
+            <button class="pillar-btn" data-pillar="E"><span>E</span> Evidence</button>
+            <button class="pillar-btn" data-pillar="L"><span>L</span> Link Back</button>
+          </div>
+          <div class="pillar-detail glass-card" id="arelPillarDetail">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab 2: 4-Step Interactive AREL Argument Builder -->
+        <div class="academy-panel" id="academy-builder">
+          <div class="builder-grid glass-card">
+            <div class="builder-inputs">
+              <h3>Interactive 4-Step AREL Argument Builder</h3>
+              <p class="muted">Craft a complete English debate argument step-by-step and get instant structural feedback (+20 XP).</p>
+              <div class="form-group">
+                <label for="builderTopic">Debate Motion / Topic</label>
+                <input type="text" id="builderTopic" value="AI tools should be integrated into secondary school debate education." />
+              </div>
+              <div class="form-group">
+                <label for="builderA">1. Assertion (Your clear claim)</label>
+                <textarea id="builderA" rows="2" placeholder="e.g., AI debate trainers significantly improve students' English critical thinking skills..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="builderR">2. Reasoning (Why is this true? Use 'because', 'since', 'therefore')</label>
+                <textarea id="builderR" rows="2" placeholder="e.g., This happens because AI provides immediate, judgment-free counterarguments..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="builderE">3. Evidence (Facts, studies, or historical/real-world examples)</label>
+                <textarea id="builderE" rows="2" placeholder="e.g., For example, students who practice structured feedback loops weekly show..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="builderL">4. Link Back (Connect back to the motion)</label>
+                <textarea id="builderL" rows="2" placeholder="e.g., Therefore, integrating AI trainers directly fulfills the goal of equitable, high-quality debate education."></textarea>
+              </div>
+              <div class="builder-actions">
+                <button class="btn btn-primary" id="evaluateBuilderBtn">Analyze &amp; Compile Argument</button>
+                <button class="btn btn-outline" id="fillSampleArelBtn">Load Sample AREL</button>
+              </div>
+            </div>
+            <div class="builder-preview">
+              <h4>Compiled AREL Speech &amp; Evaluation</h4>
+              <div id="builderOutput" class="compiled-box">
+                <p class="muted">Fill in the four AREL steps and click "Analyze &amp; Compile Argument" to see your structured speech and feedback.</p>
+              </div>
+              <div id="builderFeedback" class="builder-feedback"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Biys x AREL Bridge -->
+        <div class="academy-panel" id="academy-bridge">
+          <div class="bridge-grid" id="biysArelBridgeGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true">
+      <svg viewBox="0 0 600 32" width="600" height="32">
+        <line x1="0" y1="16" x2="250" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+        <path d="M300 4 C308 12, 320 12, 320 20 C320 26, 310 27, 307 22 C311 21, 312 16, 308 14 C303 11, 300 18, 300 18 C300 18, 297 11, 292 14 C288 16, 289 21, 293 22 C290 27, 280 26, 280 20 C280 12, 292 12, 300 4 Z" fill="currentColor" />
+        <line x1="350" y1="16" x2="600" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+      </svg>
+    </div>
+
+    <!-- ==================== 5. AI DEBATE TRAINER & DEBATE WITH THE BIYS ==================== -->
+    <section id="debate-arena" class="section-block">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">Flagship Interactive Simulator</span>
+          <h2>Debate with the Great Biys &amp; AI Trainer</h2>
+          <p>Choose your opponent — from the Three Great Biys to all 10 Kazakh Orators or the AI Biys Mentor — and defend your position in English using the AREL model.</p>
+        </div>
+
+        <!-- Featured Three Biys Selection Cards for Debate -->
+        <div class="debate-biys-cards reveal" id="featuredDebateBiys">
+          <!-- Populated dynamically: large interactive portrait cards for Tole Bi, Kazybek Bi, Aiteke Bi -->
+        </div>
+
+        <!-- Debate Configuration & Room -->
+        <div class="debate-workspace glass-card reveal">
+          <div class="debate-sidebar">
+            <div class="sidebar-block">
+              <div class="sidebar-header-row">
+                <h4>1. Select Opponent</h4>
+                <span class="sim-badge" id="aiEngineModeBadge">Simulated AI</span>
+              </div>
+              <select id="debateOpponentSelect" class="form-select"></select>
+              <div class="opponent-mini-card" id="selectedOpponentCard">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="sidebar-block">
+              <h4>2. Mode &amp; Difficulty</h4>
+              <div class="form-group">
+                <label for="debateModeSelect">Training Mode</label>
+                <select id="debateModeSelect" class="form-select">
+                  <option value="biys">Debate with the Biys (Roleplay)</option>
+                  <option value="mentor">AI Biys Mentor (Guided Coaching)</option>
+                  <option value="standard">Standard AI Debate Opponent</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="debateDifficultySelect">Difficulty Level</label>
+                <select id="debateDifficultySelect" class="form-select">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate" selected>Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                  <option value="expert">Expert</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sidebar-block">
+              <h4>3. Topic &amp; Position</h4>
+              <div class="form-group">
+                <label for="debateTopicSelect">Debate Topic</label>
+                <select id="debateTopicSelect" class="form-select"></select>
+              </div>
+              <div class="position-toggle">
+                <button type="button" class="pos-btn active" data-pos="FOR">FOR (Pro)</button>
+                <button type="button" class="pos-btn" data-pos="AGAINST">AGAINST (Con)</button>
+              </div>
+            </div>
+
+            <div class="sidebar-actions">
+              <button class="btn btn-primary full-width" id="startDebateSessionBtn">Start / Reset Debate</button>
+              <button class="btn btn-turq full-width" id="finishDebateBtn">Finish &amp; Evaluate (Report)</button>
+              <button class="btn btn-ghost full-width" id="apiConfigBtn">AI API Settings (Optional)</button>
+            </div>
+          </div>
+
+          <!-- Chat / Debate Room -->
+          <div class="debate-room">
+            <div class="debate-room-header">
+              <div class="room-opponent-info">
+                <div id="roomOpponentAvatar" class="room-avatar"></div>
+                <div>
+                  <h3 id="roomOpponentName">Tole Bi (Төле би)</h3>
+                  <p id="roomOpponentStyle" class="muted">Educational Simulation &bull; Justice, Wisdom &amp; Balance</p>
+                </div>
+              </div>
+              <div class="room-meta">
+                <span class="round-badge">Round <span id="debateRoundNum">1</span></span>
+                <span class="pos-indicator" id="roomPositionBadge">FOR</span>
+              </div>
+            </div>
+
+            <div class="debate-chat-log" id="debateChatLog" aria-live="polite">
+              <!-- Animated chat bubbles appear here -->
+            </div>
+
+            <div class="arel-hint-strip">
+              <span>AREL Tip:</span> Include a clear <strong>Assertion</strong>, <strong>Reasoning</strong> (<em>because/since</em>), <strong>Evidence</strong> (<em>for example/data</em>), and <strong>Link Back</strong> (<em>therefore</em>).
+            </div>
+
+            <div class="debate-input-area">
+              <textarea id="debateUserInput" rows="3" placeholder="Write your English argument using the AREL model... (Press Enter to send, Shift+Enter for new line)"></textarea>
+              <div class="debate-input-buttons">
+                <button class="btn btn-outline btn-sm" id="insertArelStarterBtn" title="Insert AREL sentence starters">AREL Starters</button>
+                <button class="btn btn-primary" id="sendDebateMsgBtn">
+                  <span>Send Argument</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Performance Evaluation Report -->
+        <div id="debateReportContainer" class="debate-report glass-card hidden">
+          <!-- Populated dynamically after finishing a debate -->
+        </div>
+
+        <!-- Debate History -->
+        <div class="debate-history-panel glass-card reveal">
+          <div class="panel-header-row">
+            <h3>Recent Debate History</h3>
+            <button class="btn btn-ghost btn-sm" id="clearDebateHistoryBtn">Clear History</button>
+          </div>
+          <div id="debateHistoryList" class="history-list">
+            <p class="muted">Complete a debate session to record your performance history here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true">
+      <svg viewBox="0 0 600 32" width="600" height="32">
+        <line x1="0" y1="16" x2="250" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+        <path d="M300 4 C308 12, 320 12, 320 20 C320 26, 310 27, 307 22 C311 21, 312 16, 308 14 C303 11, 300 18, 300 18 C300 18, 297 11, 292 14 C288 16, 289 21, 293 22 C290 27, 280 26, 280 20 C280 12, 292 12, 300 4 Z" fill="currentColor" />
+        <line x1="350" y1="16" x2="600" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+      </svg>
+    </div>
+
+    <!-- ==================== 6. QUIZZES AND KNOWLEDGE TESTS ==================== -->
+    <section id="quizzes" class="section-block">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">Interactive Assessment</span>
+          <h2>Quizzes &amp; Knowledge Tests</h2>
+          <p>Test your mastery of the Three Great Biys, AREL argumentation, English debate vocabulary, and critical thinking.</p>
+        </div>
+
+        <div class="quiz-shell glass-card reveal">
+          <div class="quiz-categories" id="quizCategorySelector">
+            <button class="filter-pill active" data-quiz-cat="all">Full Mixed Challenge</button>
+            <button class="filter-pill" data-quiz-cat="arel">AREL Structure</button>
+            <button class="filter-pill" data-quiz-cat="history">Biys &amp; History</button>
+            <button class="filter-pill" data-quiz-cat="vocab">English Vocabulary</button>
+            <button class="filter-pill" data-quiz-cat="critical">Critical Thinking &amp; T/F</button>
+          </div>
+
+          <div id="quizActiveArea">
+            <div class="quiz-progress-row">
+              <span id="quizQuestionCounter">Question 1 of 10</span>
+              <span id="quizScoreLive">Score: 0</span>
+            </div>
+            <div class="progress-bar-track"><div class="progress-bar-fill" id="quizProgressBar"></div></div>
+
+            <div class="quiz-question-box" id="quizQuestionBox">
+              <!-- Dynamic question -->
+            </div>
+            <div class="quiz-options-grid" id="quizOptionsGrid">
+              <!-- Dynamic options -->
+            </div>
+            <div class="quiz-explanation hidden" id="quizExplanationBox"></div>
+            <div class="quiz-controls">
+              <button class="btn btn-primary hidden" id="quizNextBtn">Next Question &rarr;</button>
+            </div>
+          </div>
+
+          <div id="quizResultScreen" class="quiz-results hidden">
+            <!-- Dynamic final screen -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true">
+      <svg viewBox="0 0 600 32" width="600" height="32">
+        <line x1="0" y1="16" x2="250" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+        <path d="M300 4 C308 12, 320 12, 320 20 C320 26, 310 27, 307 22 C311 21, 312 16, 308 14 C303 11, 300 18, 300 18 C300 18, 297 11, 292 14 C288 16, 289 21, 293 22 C290 27, 280 26, 280 20 C280 12, 292 12, 300 4 Z" fill="currentColor" />
+        <line x1="350" y1="16" x2="600" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+      </svg>
+    </div>
+
+    <!-- ==================== 7. ADDITIONAL INTERACTIVE TOOLKIT ==================== -->
+    <section id="toolkit" class="section-block">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">Practice &amp; Language Lab</span>
+          <h2>AI Debate &amp; English Toolkit</h2>
+          <p>Everything you need to sharpen your English rhetoric: Writing Assistant, Topic &amp; Argument Generators, Flashcards, Dictionary, Practice Arena, and FAQ.</p>
+        </div>
+
+        <div class="toolkit-tabs reveal">
+          <button class="tab-btn active" data-tool-tab="writing">AI Writing Assistant</button>
+          <button class="tab-btn" data-tool-tab="generators">Topic &amp; Argument Gen</button>
+          <button class="tab-btn" data-tool-tab="flashcards">Flashcards &amp; Vocab</button>
+          <button class="tab-btn" data-tool-tab="dictionary">Debate Dictionary</button>
+          <button class="tab-btn" data-tool-tab="practice">Practice Arena</button>
+          <button class="tab-btn" data-tool-tab="faq">FAQ</button>
+        </div>
+
+        <!-- Tool 1: AI English Writing Assistant -->
+        <div class="tool-panel active glass-card" id="tool-writing">
+          <h3>AI English Writing Assistant</h3>
+          <p class="muted">Paste any English debate paragraph below. The assistant checks academic tone, AREL connectors, passive/weak phrasing, and suggests upgrades (+15 XP).</p>
+          <textarea id="writingAssistantInput" rows="4" placeholder="Paste or type your English debate paragraph here..."></textarea>
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="analyzeWritingBtn">Analyze &amp; Improve English</button>
+            <button class="btn btn-outline" id="sampleWritingBtn">Load Example Draft</button>
+          </div>
+          <div id="writingAssistantOutput" class="tool-output"></div>
+        </div>
+
+        <!-- Tool 2: Topic Generator, Random Argument Generator & Daily Challenge -->
+        <div class="tool-panel glass-card" id="tool-generators">
+          <div class="generators-grid">
+            <div class="gen-box">
+              <h3>Debate Topic Generator</h3>
+              <p class="muted">Generate a fresh motion across Ethics, Law, Education, Technology, or Society.</p>
+              <div class="gen-display" id="generatedTopicBox">Click below to generate a debate motion.</div>
+              <div class="tool-actions">
+                <button class="btn btn-primary" id="genTopicBtn">Generate Topic</button>
+                <button class="btn btn-turq" id="sendTopicToDebateBtn">Debate This Topic</button>
+              </div>
+            </div>
+            <div class="gen-box">
+              <h3>Random AREL Argument Generator</h3>
+              <p class="muted">Need inspiration? Generate a complete model AREL argument.</p>
+              <div class="gen-display" id="generatedArgBox">Click below to view a model AREL argument.</div>
+              <button class="btn btn-outline" id="genArgBtn">Generate Model Argument</button>
+            </div>
+          </div>
+          <div class="daily-challenge-banner">
+            <div>
+              <span class="badge-note">Daily Debate Challenge (+40 Bonus XP)</span>
+              <h4 id="dailyChallengeTitle">Should schools teach traditional oratory alongside modern AI literacy?</h4>
+              <p class="muted">Write a 2-sentence AREL response in the AI Debate Arena or Practice Arena to claim today's bonus!</p>
+            </div>
+            <button class="btn btn-primary" id="claimDailyChallengeBtn">Practice Daily Challenge</button>
+          </div>
+        </div>
+
+        <!-- Tool 3: Flashcards & Vocabulary Builder -->
+        <div class="tool-panel glass-card" id="tool-flashcards">
+          <div class="flashcard-layout">
+            <div>
+              <h3>English Debate Flashcards</h3>
+              <p class="muted">Click the card to flip between the English term, Kazakh translation, and debate example.</p>
+              <div class="flashcard-scene" id="flashcardScene" tabindex="0" role="button" aria-label="Flip flashcard">
+                <div class="flashcard-card" id="flashcardCard">
+                  <div class="flashcard-face flashcard-front">
+                    <span class="fc-tag" id="fcCategory">AREL Term</span>
+                    <h4 id="fcWord">Rebuttal</h4>
+                    <span class="fc-hint">Click to flip</span>
+                  </div>
+                  <div class="flashcard-face flashcard-back">
+                    <p class="fc-kz" id="fcKazakh">Қарсы уәж / Тойтарыс</p>
+                    <p class="fc-def" id="fcDefinition">A direct response that disproves or weakens an opponent's argument.</p>
+                    <p class="fc-ex" id="fcExample">"Our rebuttal directly addresses the opponent's flawed evidence."</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard-controls">
+                <button class="btn btn-outline btn-sm" id="prevFlashcardBtn">&larr; Prev</button>
+                <span id="flashcardCounter">1 / 12</span>
+                <button class="btn btn-outline btn-sm" id="nextFlashcardBtn">Next &rarr;</button>
+                <button class="btn btn-turq btn-sm" id="masterFlashcardBtn">Mark Mastered (+5 XP)</button>
+              </div>
+            </div>
+            <div>
+              <h3>Vocabulary Builder</h3>
+              <div class="vocab-list" id="vocabBuilderList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 4: Debate Dictionary -->
+        <div class="tool-panel glass-card" id="tool-dictionary">
+          <h3>Debate Dictionary</h3>
+          <input type="text" id="dictionarySearchInput" class="form-input" placeholder="Search debate terms (e.g., assertion, rebuttal, fallacy, motion, ethos)..." />
+          <div class="dictionary-grid" id="dictionaryGrid"></div>
+        </div>
+
+        <!-- Tool 5: Practice Arena -->
+        <div class="tool-panel glass-card" id="tool-practice">
+          <h3>Rapid Practice Arena</h3>
+          <p class="muted">Practice quick 60-second AREL drills: read the prompt, write a focused response, and earn instant feedback + XP.</p>
+          <div class="practice-prompt-box" id="practicePromptBox"></div>
+          <div class="practice-timer-row">
+            <span>Timer: <strong id="practiceTimerDisplay">60s</strong></span>
+            <button class="btn btn-outline btn-sm" id="startPracticeTimerBtn">Start 60s Drill</button>
+            <button class="btn btn-ghost btn-sm" id="newPracticePromptBtn">New Prompt</button>
+          </div>
+          <textarea id="practiceArenaInput" rows="3" placeholder="Type your rapid AREL response here..."></textarea>
+          <button class="btn btn-primary" id="submitPracticeBtn">Check Rapid Response</button>
+          <div id="practiceFeedbackOutput" class="tool-output"></div>
+        </div>
+
+        <!-- Tool 6: Interactive FAQ -->
+        <div class="tool-panel glass-card" id="tool-faq">
+          <h3>Frequently Asked Questions</h3>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true">
+      <svg viewBox="0 0 600 32" width="600" height="32">
+        <line x1="0" y1="16" x2="250" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+        <path d="M300 4 C308 12, 320 12, 320 20 C320 26, 310 27, 307 22 C311 21, 312 16, 308 14 C303 11, 300 18, 300 18 C300 18, 297 11, 292 14 C288 16, 289 21, 293 22 C290 27, 280 26, 280 20 C280 12, 292 12, 300 4 Z" fill="currentColor" />
+        <line x1="350" y1="16" x2="600" y2="16" stroke="currentColor" stroke-opacity="0.3" />
+      </svg>
+    </div>
+
+    <!-- ==================== 8. GAMIFIED STUDENT DASHBOARD & CERTIFICATE ==================== -->
+    <section id="dashboard" class="section-block">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">Gamified Learning Profile</span>
+          <h2>Student Dashboard &amp; Progress</h2>
+          <p>Track your XP, level progression, achievements, streak, leaderboard standing, and generate your Certificate of Completion.</p>
+        </div>
+
+        <div class="dashboard-grid reveal">
+          <!-- Profile Summary Card -->
+          <div class="dash-card glass-card dash-profile">
+            <div class="profile-top">
+              <div class="profile-avatar">
+                <svg viewBox="0 0 64 64" width="56" height="56">
+                  <circle cx="32" cy="32" r="30" fill="#0B1D3A" stroke="#D4AF37" stroke-width="2" />
+                  <path d="M32 14 C37 20, 44 20, 44 27 C44 32, 38 33, 36 29 C39 28, 39 24, 36 23 C33 21, 32 26, 32 26 C32 26, 31 21, 28 23 C25 24, 25 28, 28 29 C26 33, 20 32, 20 27 C20 20, 27 20, 32 14 Z" fill="#D4AF37" />
+                  <circle cx="32" cy="43" r="6" fill="#14B8A6" />
+                </svg>
+              </div>
+              <div>
+                <h3 id="dashStudentName">Young Orator</h3>
+                <span class="level-tag" id="dashLevelTitle">Beginner</span>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="editNameBtn">Edit Name</button>
+            </div>
+            <div class="xp-progress-block">
+              <div class="xp-row">
+                <span>Total XP: <strong id="dashTotalXP">0</strong></span>
+                <span id="dashNextLevelText">Next: Apprentice (100 XP)</span>
+              </div>
+              <div class="progress-bar-track"><div class="progress-bar-fill" id="dashXPBar"></div></div>
+            </div>
+            <div class="dash-mini-stats">
+              <div><strong id="dashStreak">1</strong><span>Day Streak</span></div>
+              <div><strong id="dashLessonsCount">0</strong><span>Lessons</span></div>
+              <div><strong id="dashQuizAcc">0%</strong><span>Quiz Accuracy</span></div>
+              <div><strong id="dashDebateAvg">0</strong><span>Debate Avg</span></div>
+            </div>
+          </div>
+
+          <!-- Progress Chart Card -->
+          <div class="dash-card glass-card">
+            <h3>Skill Mastery Radar &amp; Progress</h3>
+            <div id="dashProgressBars" class="skill-bars">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Achievements Card -->
+          <div class="dash-card glass-card dash-wide">
+            <div class="panel-header-row">
+              <h3>Achievements &amp; Unlockable Rewards</h3>
+              <span class="muted" id="achievementCountText">0 / 6 Unlocked</span>
+            </div>
+            <div class="achievements-grid" id="achievementsGrid">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Leaderboard & Recent Activity -->
+          <div class="dash-card glass-card">
+            <h3>Steppe Orators Leaderboard</h3>
+            <div id="leaderboardList" class="leaderboard-list"></div>
+          </div>
+
+          <div class="dash-card glass-card">
+            <h3>Recent Activity</h3>
+            <ul id="recentActivityList" class="activity-list"></ul>
+          </div>
+
+          <!-- Certificate of Completion -->
+          <div class="dash-card glass-card dash-wide certificate-panel">
+            <div class="cert-info">
+              <span class="badge-note">Official Platform Recognition</span>
+              <h3>Certificate of Completion</h3>
+              <p class="muted">Generate a personalized certificate showcasing your student name, level, total XP, and debate score — ideal for research portfolios and presentations.</p>
+              <div class="cert-controls">
+                <input type="text" id="certNameInput" class="form-input" placeholder="Enter your full name for certificate" />
+                <button class="btn btn-primary" id="generateCertBtn">Preview &amp; Print Certificate</button>
+              </div>
+            </div>
+            <div id="certificatePreview" class="certificate-card">
+              <div class="cert-border">
+                <div class="cert-header-ornament">DALA ORATORY &bull; KAZAKH BIYS &times; AI AREL ACADEMY</div>
+                <h4>CERTIFICATE OF ACHIEVEMENT</h4>
+                <p>This certifies that</p>
+                <div class="cert-student-name" id="certDisplayName">Young Orator</div>
+                <p>has actively trained in Kazakh Biys' Oratory Heritage and Modern English Debate (AREL Model)</p>
+                <div class="cert-metrics">
+                  <span>Level: <strong id="certLevel">Beginner</strong></span>
+                  <span>XP: <strong id="certXP">0</strong></span>
+                  <span>Score: <strong id="certScore">0/100</strong></span>
+                </div>
+                <div class="cert-footer">
+                  <span>Dala Oratory AI Platform</span>
+                  <span id="certDate">2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-name">DALA ORATORY</span>
+        </div>
+        <p class="muted">Educational research platform: <em>"The Effectiveness of AI-Trainer Technologies in Teaching Kazakh Biys' Oratory Art Through Modern English Debate (AREL Model)."</em></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#biys">Three Great Biys</a></li>
+          <li><a href="#orators-gallery">10 Great Orators</a></li>
+          <li><a href="#arel-academy">AREL Academy</a></li>
+          <li><a href="#debate-arena">Debate with the Biys</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Practice</h4>
+        <ul class="footer-links">
+          <li><a href="#quizzes">Interactive Quizzes</a></li>
+          <li><a href="#toolkit">English Writing Assistant</a></li>
+          <li><a href="#toolkit">Flashcards &amp; Dictionary</a></li>
+          <li><a href="#dashboard">Student Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Dala Oratory Educational Platform. Built for academic research &amp; English debate mastery.</p>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <!-- Global Search Modal -->
+  <div id="searchModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="modal-backdrop" data-close-modal="searchModal"></div>
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3 id="searchModalTitle">Search Platform</h3>
+        <button class="icon-btn" data-close-modal="searchModal" aria-label="Close">&times;</button>
+      </div>
+      <input type="text" id="globalSearchInput" class="form-input" placeholder="Search biys, orators, AREL lessons, dictionary terms..." />
+      <div id="globalSearchResults" class="search-results-list"></div>
+    </div>
+  </div>
+
+  <!-- Orator / Biy Detail Modal -->
+  <div id="oratorModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="oratorModalTitle">
+    <div class="modal-backdrop" data-close-modal="oratorModal"></div>
+    <div class="modal-content modal-lg glass-card" id="oratorModalBody"></div>
+  </div>
+
+  <!-- Optional AI API Config Modal -->
+  <div id="apiConfigModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="apiConfigTitle">
+    <div class="modal-backdrop" data-close-modal="apiConfigModal"></div>
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3 id="apiConfigTitle">AI Engine Configuration</h3>
+        <button class="icon-btn" data-close-modal="apiConfigModal" aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">By default, Dala Oratory runs an offline-ready <strong>Contextual Simulated AI Trainer</strong> so every feature works without an API key. For live LLM responses, you may optionally connect an OpenAI-compatible endpoint (stored only in your browser).</p>
+      <div class="form-group">
+        <label for="apiEndpointInput">API Endpoint URL</label>
+        <input type="text" id="apiEndpointInput" class="form-input" placeholder="https://api.openai.com/v1/chat/completions" />
+      </div>
+      <div class="form-group">
+        <label for="apiModelInput">Model Name</label>
+        <input type="text" id="apiModelInput" class="form-input" placeholder="gpt-4o-mini" />
+      </div>
+      <div class="form-group">
+        <label for="apiKeyInput">API Key (optional)</label>
+        <input type="password" id="apiKeyInput" class="form-input" placeholder="sk-..." />
+      </div>
+      <div class="tool-actions">
+        <button class="btn btn-primary" id="saveApiConfigBtn">Save Settings</button>
+        <button class="btn btn-outline" id="resetApiConfigBtn">Use Simulated AI</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="data.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
